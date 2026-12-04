@@ -1,0 +1,80 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "\uE0B6",
+          "background": "#1A1B26",
+          "foreground": "#7AA2F7",
+          "properties": {
+            "macos": "\uF179",
+            "windows": "\uE70F",
+            "linux": "\uF17C"
+          }
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "powerline_symbol": "\uE0B0",
+          "background": "#24283B",
+          "foreground": "#7DCFFF",
+          "properties": {
+            "style": "folder",
+            "folder_separator_icon": " \uE0B1 ",
+            "home_icon": "~",
+            "max_depth": 3
+          }
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "powerline_symbol": "\uE0B0",
+          "background": "#414868",
+          "foreground": "#C0CAF5",
+          "properties": {
+            "branch_icon": "\uE0A0 ",
+            "commit_icon": "\uF417 ",
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          }
+        },
+        {
+          "type": "executiontime",
+          "style": "powerline",
+          "powerline_symbol": "\uE0B0",
+          "background": "#565F89",
+          "foreground": "#C0CAF5",
+          "properties": {
+            "threshold": 500,
+            "style": "round"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#7AA2F7",
+          "template": "\u276F "
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "#7AA2F7",
+    "background": "transparent",
+    "template": "\u276F "
+  }
+}
