@@ -96,7 +96,64 @@ function M.apply(config)
         key = 'x',
         mods = 'CTRL|SHIFT',
         action = wezterm.action.ActivateCopyMode
+    }, -- Quick Select
+    {
+        key = 'Space',
+        mods = 'CTRL|SHIFT',
+        action = wezterm.action.QuickSelect
+    }, -- Command Palette
+    {
+        key = 'a',
+        mods = 'CTRL|SHIFT',
+        action = wezterm.action.ActivateCommandPalette
+    }, -- Leader Key shortcuts
+    {
+        key = 'c',
+        mods = 'LEADER',
+        action = wezterm.action.SpawnTab 'DefaultDomain'
+    }, {
+        key = 'x',
+        mods = 'LEADER',
+        action = wezterm.action.CloseCurrentPane {
+            confirm = true
+        }
+    }, {
+        key = '|',
+        mods = 'LEADER|SHIFT',
+        action = wezterm.action.SplitHorizontal {
+            domain = 'CurrentPaneDomain'
+        }
+    }, {
+        key = '-',
+        mods = 'LEADER',
+        action = wezterm.action.SplitVertical {
+            domain = 'CurrentPaneDomain'
+        }
+    }, -- Pane navigation
+    {
+        key = 'h',
+        mods = 'LEADER',
+        action = wezterm.action.ActivatePaneDirection 'Left'
+    }, {
+        key = 'j',
+        mods = 'LEADER',
+        action = wezterm.action.ActivatePaneDirection 'Down'
+    }, {
+        key = 'k',
+        mods = 'LEADER',
+        action = wezterm.action.ActivatePaneDirection 'Up'
+    }, {
+        key = 'l',
+        mods = 'LEADER',
+        action = wezterm.action.ActivatePaneDirection 'Right'
     }}
 end
+
+-- Leader Key
+config.leader = {
+    key = 'a',
+    mods = 'CTRL',
+    timeout_milliseconds = 1000
+}
 
 return M
